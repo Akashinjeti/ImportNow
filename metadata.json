@@ -1,0 +1,6 @@
+{
+  "name": "ImportNow — Direct China-to-India Sourcing & Imports",
+  "description": "End-to-end China-to-India sourcing, factory inspection, quality control, shipping, and customs clearance handled by a registered team in Shanghai and Hyderabad.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

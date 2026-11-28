@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand-red: #E02424;
+  --color-brand-red-dark: #B91C1C;
+  --color-obsidian: #0A0A0B;
+  --color-ink: #111113;
+  --color-muted: #52525B;
+  --color-surface-gray: #F8F9FA;
+  --color-hairline: #E4E4E7;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: var(--color-ink);
+    background-color: #ffffff;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+}
+
+/* Infinite horizontal trade route marquee */
+@keyframes importnow-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.animate-route-marquee {
+  display: flex;
+  width: max-content;
+  animation: importnow-marquee 34s linear infinite;
+}
+
+.animate-route-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Respect reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  .animate-route-marquee {
+    animation: none;
+  }
+}
+
+/* Subtle perspective tilt for Shanghai business licence certificate */
+.licence-card-tilt {
+  transform: perspective(1200px) rotateY(-8deg) rotateX(3deg) rotateZ(1.2deg);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.licence-card-tilt:hover {
+  transform: perspective(1200px) rotateY(-2deg) rotateX(1deg) rotateZ(0deg);
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #f8f9fa;
+}
+::-webkit-scrollbar-thumb {
+  background: #d4d4d8;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1aa;
+}
