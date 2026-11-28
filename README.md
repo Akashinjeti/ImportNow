@@ -18,9 +18,15 @@ A production-ready, multi-page React + TypeScript + Three.js web platform for **
 ## Folder Structure
 
 ```text
+├── LICENSE                     # MIT License
+├── CONTRIBUTING.md             # Contribution & PR workflow guidelines
+├── CODE_OF_CONDUCT.md          # Community code of conduct
+├── SECURITY.md                 # Vulnerability reporting policy
+├── .editorconfig               # Consistent cross-editor formatting rules
+├── .github/                    # Issue templates, PR template & CI workflow
 ├── index.html                  # Document entry, SEO meta tags, Google Fonts
 ├── vercel.json                 # Clean client-side SPA routing for Vercel
-├── package.json                # Dependencies and build scripts
+├── package.json                # Dependencies, metadata & npm scripts
 ├── src/
 │   ├── main.tsx                # React root bootstrap
 │   ├── App.tsx                 # Multi-page router & scroll restoration
@@ -36,7 +42,8 @@ A production-ready, multi-page React + TypeScript + Three.js web platform for **
 │   │   ├── HeroGlobe.tsx       # Interactive 3D trade corridor globe
 │   │   ├── ShippingSimulation.tsx # 6-stage Shanghai → Chennai 3D voyage scene
 │   │   ├── globeTextures.ts    # Procedural satellite Earth canvas texture
-│   │   └── portTextures.ts     # Hull lettering, container, flag & water normal textures
+│   │   ├── oceanShader.ts      # 4K procedural Gerstner ocean, sky & Kelvin V-wake shader
+│   │   └── portTextures.ts     # Hull lettering, container, lorry, flag & water normal textures
 │   ├── components/             # Reusable UI components
 │   │   ├── Logo.tsx            # IMPORTNOW power-circle SVG wordmark
 │   │   ├── Flags.tsx           # Crisp inline SVG China & India flags
@@ -74,17 +81,25 @@ A production-ready, multi-page React + TypeScript + Three.js web platform for **
 
 ## Local Development
 
+### Prerequisites
+
+- **Node.js** `>= 20.0.0`
+- **npm** `>= 10.0.0`
+
 ```bash
 # 1. Install dependencies
 npm install
 
-# 2. Run unit tests for landed cost estimator and WhatsApp builders
-npx tsx --test src/utils/costEstimator.test.ts src/utils/whatsapp.test.ts
+# 2. Typecheck
+npm run lint
 
-# 3. Start local dev server on port 3000
+# 3. Run unit tests for landed cost estimator and WhatsApp builders
+npm test
+
+# 4. Start local dev server on port 3000
 npm run dev
 
-# 4. Build for production
+# 5. Build for production
 npm run build
 ```
 
@@ -103,5 +118,19 @@ npm run build
 
 1. **Design System Extraction**: Mapped typography (`Plus Jakarta Sans` + `Inter`), color tokens (`#FFFFFF`, `#F8F9FA`, `#0A0A0B`, `#E02424`), spacing rhythm, and component hierarchy directly from the ImportNow reference specifications.
 2. **Modular Decomposition**: Separated pure financial calculations (`costEstimator.ts`), WhatsApp message formatting (`whatsapp.ts`), static catalog datasets (`src/data/*`), procedural Three.js renderers (`src/scenes/*`), and page shells (`src/pages/*`).
-3. **Procedural 3D Asset Engineering**: Built zero-dependency procedural textures (`CanvasTexture`) for Earth geography, ship hull branding (`IMPORTNOW`), corrugated container panels, and waving flags—eliminating external CDN dependencies and ensuring instant load times.
+3. **Procedural 3D Asset Engineering**: Built zero-dependency procedural textures (`CanvasTexture`) and custom GLSL shaders for Earth geography, 4K ocean waves & Kelvin V-wake, ship hull branding (`IMPORTNOW`), corrugated container panels, and waving flags—eliminating external CDN dependencies and ensuring instant load times.
 4. **Automated Verification**: Verified pure business logic via `node:test`, verified TypeScript & Vite compilation, and inspected rendered desktop/mobile viewports and interactive 3D states in headless Chromium.
+
+---
+
+## Contributing & Security
+
+- Please read [CONTRIBUTING.md](./CONTRIBUTING.md) and our [Code of Conduct](./CODE_OF_CONDUCT.md) before opening a pull request.
+- To report a security issue privately, see [SECURITY.md](./SECURITY.md).
+
+---
+
+## License
+
+This project is licensed under the [MIT License](./LICENSE) — Copyright © 2026 **Akash Injeti**.
+

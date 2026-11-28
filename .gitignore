@@ -2,7 +2,12 @@ node_modules/
 build/
 dist/
 coverage/
+.vercel/
+.playwright-cli/
+.vscode/
+.idea/
 .DS_Store
+Thumbs.db
 *.log
 .env*
 !.env.example
